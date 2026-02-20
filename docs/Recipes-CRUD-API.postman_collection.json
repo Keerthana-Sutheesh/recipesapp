@@ -1,0 +1,297 @@
+{
+  "info": {
+    "_postman_id": "62f0f5b5-4280-4379-ae8c-830f7f274adf",
+    "name": "Recipes CRUD API",
+    "description": "Postman collection for Recipe CRUD API built with Node.js, Express, and Mongoose.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "createRecipe",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Classic Pancakes\",\n  \"description\": \"Fluffy homemade pancakes\",\n  \"ingredients\": [\"2 cups flour\", \"2 eggs\", \"1.5 cups milk\", \"1 tbsp sugar\"],\n  \"instructions\": \"Mix ingredients, rest batter for 10 minutes, cook on medium heat.\",\n  \"prepTimeMinutes\": 10,\n  \"cookTimeMinutes\": 15,\n  \"servings\": 4\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/recipes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "recipes"
+          ]
+        },
+        "description": "Create a new recipe."
+      },
+      "response": [
+        {
+          "name": "201 Created",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Classic Pancakes\",\n  \"description\": \"Fluffy homemade pancakes\",\n  \"ingredients\": [\"2 cups flour\", \"2 eggs\", \"1.5 cups milk\", \"1 tbsp sugar\"],\n  \"instructions\": \"Mix ingredients, rest batter for 10 minutes, cook on medium heat.\",\n  \"prepTimeMinutes\": 10,\n  \"cookTimeMinutes\": 15,\n  \"servings\": 4\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes"
+              ]
+            }
+          },
+          "status": "Created",
+          "code": 201,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Recipe created successfully.\",\n  \"data\": {\n    \"_id\": \"65e3f2a15fa2bff9e3db0c10\",\n    \"title\": \"Classic Pancakes\",\n    \"description\": \"Fluffy homemade pancakes\",\n    \"ingredients\": [\"2 cups flour\", \"2 eggs\", \"1.5 cups milk\", \"1 tbsp sugar\"],\n    \"instructions\": \"Mix ingredients, rest batter for 10 minutes, cook on medium heat.\",\n    \"prepTimeMinutes\": 10,\n    \"cookTimeMinutes\": 15,\n    \"servings\": 4,\n    \"createdAt\": \"2026-02-18T08:25:00.000Z\",\n    \"updatedAt\": \"2026-02-18T08:25:00.000Z\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "getAllRecipes",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/recipes",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "recipes"
+          ]
+        },
+        "description": "Get all recipes."
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Recipes fetched successfully.\",\n  \"data\": [\n    {\n      \"_id\": \"65e3f2a15fa2bff9e3db0c10\",\n      \"title\": \"Classic Pancakes\",\n      \"description\": \"Fluffy homemade pancakes\",\n      \"ingredients\": [\"2 cups flour\", \"2 eggs\", \"1.5 cups milk\", \"1 tbsp sugar\"],\n      \"instructions\": \"Mix ingredients, rest batter for 10 minutes, cook on medium heat.\",\n      \"prepTimeMinutes\": 10,\n      \"cookTimeMinutes\": 15,\n      \"servings\": 4,\n      \"createdAt\": \"2026-02-18T08:25:00.000Z\",\n      \"updatedAt\": \"2026-02-18T08:25:00.000Z\"\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "getRecipeById",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/recipes/{{recipeId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "recipes",
+            "{{recipeId}}"
+          ]
+        },
+        "description": "Get a single recipe by MongoDB ObjectId."
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/{{recipeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                "{{recipeId}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Recipe fetched successfully.\",\n  \"data\": {\n    \"_id\": \"65e3f2a15fa2bff9e3db0c10\",\n    \"title\": \"Classic Pancakes\",\n    \"description\": \"Fluffy homemade pancakes\",\n    \"ingredients\": [\"2 cups flour\", \"2 eggs\", \"1.5 cups milk\", \"1 tbsp sugar\"],\n    \"instructions\": \"Mix ingredients, rest batter for 10 minutes, cook on medium heat.\",\n    \"prepTimeMinutes\": 10,\n    \"cookTimeMinutes\": 15,\n    \"servings\": 4,\n    \"createdAt\": \"2026-02-18T08:25:00.000Z\",\n    \"updatedAt\": \"2026-02-18T08:25:00.000Z\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "updateRecipe",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"Fluffy homemade pancakes with vanilla\",\n  \"cookTimeMinutes\": 18\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/recipes/{{recipeId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "recipes",
+            "{{recipeId}}"
+          ]
+        },
+        "description": "Update fields of an existing recipe."
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Fluffy homemade pancakes with vanilla\",\n  \"cookTimeMinutes\": 18\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/{{recipeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                "{{recipeId}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Recipe updated successfully.\",\n  \"data\": {\n    \"_id\": \"65e3f2a15fa2bff9e3db0c10\",\n    \"title\": \"Classic Pancakes\",\n    \"description\": \"Fluffy homemade pancakes with vanilla\",\n    \"ingredients\": [\"2 cups flour\", \"2 eggs\", \"1.5 cups milk\", \"1 tbsp sugar\"],\n    \"instructions\": \"Mix ingredients, rest batter for 10 minutes, cook on medium heat.\",\n    \"prepTimeMinutes\": 10,\n    \"cookTimeMinutes\": 18,\n    \"servings\": 4,\n    \"createdAt\": \"2026-02-18T08:25:00.000Z\",\n    \"updatedAt\": \"2026-02-18T08:40:00.000Z\"\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "deleteRecipe",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/recipes/{{recipeId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "recipes",
+            "{{recipeId}}"
+          ]
+        },
+        "description": "Delete a recipe by id."
+      },
+      "response": [
+        {
+          "name": "200 OK",
+          "originalRequest": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/recipes/{{recipeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "recipes",
+                "{{recipeId}}"
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "body": "{\n  \"success\": true,\n  \"message\": \"Recipe deleted successfully.\"\n}"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "recipeId",
+      "value": "65e3f2a15fa2bff9e3db0c10"
+    }
+  ]
+}
